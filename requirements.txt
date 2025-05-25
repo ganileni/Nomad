@@ -1,0 +1,14 @@
+# Core dependencies
+adventure==1.7  # Colossal Cave Adventure game
+PyYAML==6.0.1  # YAML configuration file parsing
+
+# AI Model APIs
+openai==1.82.0  # OpenAI GPT models
+anthropic==0.52.0  # Claude models
+google-generativeai==0.8.5  # Gemini models
+
+# Development dependencies (optional)
+pytest==8.3.5  # Testing framework
+pyfakefs==5.5.0 # For faking file systems in tests
+black==25.1.0  # Code formatting
+flake8==7.2.0  # Linting 

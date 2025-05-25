@@ -1,0 +1,15 @@
+{
+    "agent_class": "ColossalCaveAgent",
+    "max_steps": 1000,
+    "context_threshold": 0.8,
+    "model_class": "OpenAIModel",
+    "model_config": {
+        "provider": "openai",
+        "model_name": "gpt-4o-mini",
+        "max_tokens": 10000,
+        "temperature": 0.7
+    },
+    "game_config": {
+        "seed": 42
+    }
+}

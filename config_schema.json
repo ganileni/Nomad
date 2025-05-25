@@ -1,0 +1,82 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Nomad Agent Configuration",
+  "description": "Schema for Nomad agent configuration files.",
+  "type": "object",
+  "properties": {
+    "agent_class": {
+      "description": "The class name of the agent to use (e.g., ColossalCaveAgent).",
+      "type": "string"
+    },
+    "max_steps": {
+      "description": "Maximum number of steps the agent will run before stopping.",
+      "type": "integer",
+      "default": 100
+    },
+    "context_threshold": {
+      "description": "Threshold (0.0-1.0) for starting a new conversation when context is nearly full.",
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "default": 0.8
+    },
+    "system_prompt": {
+        "description": "System prompt for the model, if not using agent-specific default.",
+        "type": "string"
+    },
+    "model_class": {
+        "description": "The class name of the model to use (e.g., OpenAIModel). Must be registered.",
+        "type": "string"
+    },
+    "model_config": {
+      "description": "Configuration specific to the AI model.",
+      "type": "object",
+      "properties": {
+        "provider": {
+          "description": "The AI provider (e.g., 'openai', 'anthropic', 'gemini').",
+          "type": "string"
+        },
+        "model_name": {
+          "description": "The specific model name (e.g., 'gpt-4', 'claude-2', 'gemini-1.5-flash').",
+          "type": "string"
+        },
+        "api_key": {
+          "description": "API key for the model provider. Can also be set via environment variables.",
+          "type": "string"
+        },
+        "max_tokens": {
+          "description": "Maximum tokens for model response.",
+          "type": "integer",
+          "default": 1000
+        },
+        "temperature": {
+          "description": "Temperature for model response (0.0-2.0).",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 2,
+          "default": 0.7
+        },
+        "max_api_call_rate": {
+          "description": "Maximum API calls per minute for rate limiting.",
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": ["provider", "model_name"],
+      "additionalProperties": true
+    },
+    "game_config": {
+      "description": "Configuration specific to the game.",
+      "type": "object",
+      "properties": {
+        "seed": {
+          "description": "Random seed for game initialization.",
+          "type": "integer",
+          "default": 42
+        }
+      },
+      "additionalProperties": true
+    }
+  },
+  "required": ["agent_class", "model_class", "model_config", "game_config"]
+} 
